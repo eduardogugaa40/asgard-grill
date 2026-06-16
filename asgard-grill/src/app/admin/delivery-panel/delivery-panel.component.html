@@ -1,0 +1,102 @@
+<div class="page-wrapper">
+  <app-navbar></app-navbar>
+  <div class="delivery-content">
+    <div class="page-header">
+      <h1>🏍️ Painel do Motoboy</h1>
+      <p>Gerencie as entregas disponíveis</p>
+    </div>
+
+    <div style="padding: 0 32px 32px;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <p>Entregas Pendentes</p>
+          <span class="stat-num orange">{{ available.length }}</span>
+        </div>
+        <div class="stat-card">
+          <p>Entregas Hoje</p>
+          <span class="stat-num green">{{ todayDeliveries }}</span>
+        </div>
+        <div class="stat-card">
+          <p>Entrega Atual</p>
+          <span class="stat-num blue">{{ delivering.length }}</span>
+        </div>
+      </div>
+
+      <!-- Delivering now -->
+      <div *ngIf="delivering.length > 0" style="margin-bottom: 28px;">
+        <h2 class="section-title" style="margin-bottom: 16px;">
+          <span class="material-icons" style="color: var(--blue);">delivery_dining</span>
+          Em Rota
+        </h2>
+        <div class="orders-grid">
+          <div class="order-card delivering" *ngFor="let order of delivering">
+            <div class="order-head">
+              <div>
+                <span class="order-num">#{{ order.id?.slice(-3) }}</span>
+                <span class="order-val">R$ {{ order.total.toFixed(2) }}</span>
+              </div>
+              <span class="badge badge-blue">Em Rota</span>
+            </div>
+            <div class="order-addr">
+              <span class="material-icons">location_on</span>
+              {{ order.address }}
+            </div>
+            <div class="order-phone">
+              <span class="material-icons">phone</span>
+              {{ order.userPhone }}
+            </div>
+            <button class="ticket-btn finish-btn" (click)="finishDelivery(order)">
+              <span class="material-icons">check_circle</span>
+              Confirmar Entrega
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available -->
+      <h2 class="section-title" style="margin-bottom: 16px;">
+        <span class="material-icons" style="color: var(--orange);">local_shipping</span>
+        Entregas Disponíveis
+      </h2>
+
+      <div class="empty-state" *ngIf="available.length === 0">
+        <span class="material-icons">delivery_dining</span>
+        <h3>Nenhuma entrega disponível</h3>
+        <p>Aguarde novos pedidos prontos</p>
+      </div>
+
+      <div class="orders-grid">
+        <div class="order-card" *ngFor="let order of available">
+          <div class="order-head">
+            <div>
+              <span class="order-num">#{{ order.id?.slice(-3) }}</span>
+              <span class="order-val">R$ {{ order.total.toFixed(2) }}</span>
+            </div>
+          </div>
+          <div class="order-addr">
+            <span class="material-icons">location_on</span>
+            {{ order.address }}
+          </div>
+          <div class="order-phone">
+            <span class="material-icons">phone</span>
+            {{ order.userPhone }}
+          </div>
+          <div class="order-items-summary">
+            <span class="material-icons">receipt</span>
+            Itens ({{ order.items.length }}): {{ itemNames(order) }}
+          </div>
+          <div class="order-actions">
+            <button class="ticket-btn refuse-btn" (click)="refuse(order)">
+              <span class="material-icons">close</span>
+              Recusar
+            </button>
+            <button class="ticket-btn accept-btn" (click)="accept(order)">
+              <span class="material-icons">check</span>
+              Aceitar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

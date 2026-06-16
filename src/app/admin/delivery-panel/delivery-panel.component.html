@@ -1,0 +1,156 @@
+<div class="page-wrapper">
+  <app-navbar></app-navbar>
+  <div class="delivery-content">
+    <div class="page-header">
+      <h1>🏍️ Painel do Motoboy</h1>
+      <p>Gerencie suas entregas</p>
+    </div>
+
+    <div class="delivery-body">
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="material-icons" style="color: var(--orange)">pending_actions</span>
+          <div>
+            <p class="stat-label">Disponíveis</p>
+            <span class="stat-num orange">{{ available.length }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-icons" style="color: var(--blue)">delivery_dining</span>
+          <div>
+            <p class="stat-label">Em Rota Agora</p>
+            <span class="stat-num blue">{{ currentCount }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-icons" style="color: var(--green)">today</span>
+          <div>
+            <p class="stat-label">Entregues Hoje</p>
+            <span class="stat-num green">{{ todayCount }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-icons" style="color: var(--gold)">workspace_premium</span>
+          <div>
+            <p class="stat-label">Total Histórico</p>
+            <span class="stat-num gold">{{ totalCount }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Em Rota agora -->
+      <div class="section" *ngIf="delivering.length > 0">
+        <h2 class="section-title">
+          <span class="material-icons" style="color:var(--blue)">delivery_dining</span>
+          Em Rota Agora
+        </h2>
+        <div class="orders-grid">
+          <div class="order-card delivering" *ngFor="let order of delivering">
+            <div class="order-head">
+              <span class="order-num">#{{ order.id?.slice(-3) }}</span>
+              <span class="order-val">R$ {{ order.total.toFixed(2) }}</span>
+            </div>
+            <div class="order-info">
+              <span class="material-icons">location_on</span>{{ order.address }}
+            </div>
+            <div class="order-info">
+              <span class="material-icons">phone</span>{{ order.userPhone }}
+            </div>
+            <div class="order-info" *ngIf="order.paymentMethod">
+              <span class="material-icons">{{ paymentIcon(order.paymentMethod) }}</span>
+              {{ paymentLabel(order.paymentMethod) }}
+              <span class="cash-warning" *ngIf="order.paymentMethod === 'cash'">— levar troco</span>
+            </div>
+            <button class="ticket-btn finish-btn" (click)="finishDelivery(order)">
+              <span class="material-icons">check_circle</span>
+              Confirmar Entrega
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs: Disponíveis / Histórico -->
+      <div class="tabs">
+        <button [class.active]="activeTab === 'available'" (click)="activeTab = 'available'">
+          Disponíveis ({{ available.length }})
+        </button>
+        <button [class.active]="activeTab === 'history'" (click)="activeTab = 'history'">
+          Histórico ({{ totalCount }})
+        </button>
+      </div>
+
+      <!-- Disponíveis -->
+      <ng-container *ngIf="activeTab === 'available'">
+        <div class="empty-state" *ngIf="available.length === 0">
+          <span class="material-icons">delivery_dining</span>
+          <h3>Nenhuma entrega disponível</h3>
+          <p>Aguarde novos pedidos prontos na cozinha</p>
+        </div>
+
+        <div class="orders-grid" *ngIf="available.length > 0">
+          <div class="order-card" *ngFor="let order of available">
+            <div class="order-head">
+              <span class="order-num">#{{ order.id?.slice(-3) }}</span>
+              <span class="order-val">R$ {{ order.total.toFixed(2) }}</span>
+            </div>
+            <div class="order-info">
+              <span class="material-icons">location_on</span>{{ order.address }}
+            </div>
+            <div class="order-info">
+              <span class="material-icons">phone</span>{{ order.userPhone }}
+            </div>
+            <div class="order-info" *ngIf="order.paymentMethod">
+              <span class="material-icons">{{ paymentIcon(order.paymentMethod) }}</span>
+              {{ paymentLabel(order.paymentMethod) }}
+              <span class="cash-warning" *ngIf="order.paymentMethod === 'cash'">— levar troco</span>
+            </div>
+            <div class="order-items-summary">
+              <span class="material-icons">receipt</span>
+              {{ itemNames(order) }}
+            </div>
+            <div class="order-actions">
+              <button class="ticket-btn refuse-btn" (click)="refuse(order)">
+                <span class="material-icons">close</span> Recusar
+              </button>
+              <button class="ticket-btn accept-btn" (click)="accept(order)">
+                <span class="material-icons">check</span> Aceitar
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Histórico -->
+      <ng-container *ngIf="activeTab === 'history'">
+        <div class="empty-state" *ngIf="delivered.length === 0">
+          <span class="material-icons">history</span>
+          <h3>Nenhuma entrega concluída ainda</h3>
+          <p>Suas entregas finalizadas aparecerão aqui</p>
+        </div>
+
+        <div class="orders-grid" *ngIf="delivered.length > 0">
+          <div class="order-card history-card" *ngFor="let order of delivered">
+            <div class="order-head">
+              <span class="order-num">#{{ order.id?.slice(-3) }}</span>
+              <span class="order-val">R$ {{ order.total.toFixed(2) }}</span>
+            </div>
+            <div class="order-info">
+              <span class="material-icons">location_on</span>{{ order.address }}
+            </div>
+            <div class="order-info">
+              <span class="material-icons">schedule</span>{{ formatDate(order.createdAt) }}
+            </div>
+            <div class="order-info" *ngIf="order.paymentMethod">
+              <span class="material-icons">{{ paymentIcon(order.paymentMethod) }}</span>
+              {{ paymentLabel(order.paymentMethod) }}
+            </div>
+            <div class="delivered-badge">
+              <span class="material-icons">check_circle</span> Entregue
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,150 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+
+  .brand-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    position: relative;
+    text-decoration: none;
+
+    .material-icons { font-size: 22px; }
+
+    &:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    &.active {
+      color: var(--orange);
+      background: rgba(249, 115, 22, 0.1);
+    }
+  }
+}
+
+.cart-link {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--orange);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ===== MOBILE: bottom tab bar ===== */
+@media (max-width: 768px) {
+  .navbar {
+    position: sticky;
+    top: 0;
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .nav-brand {
+    .brand-icon { font-size: 24px; }
+    .brand-name { font-size: 16px; }
+    .brand-sub { font-size: 9px; }
+  }
+
+  /* Hide the inline links; they move to the bottom bar */
+  .nav-links {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    border-bottom: none;
+    height: 60px;
+    padding: 0 4px;
+    justify-content: space-evenly;
+    gap: 0;
+    z-index: 100;
+
+    a {
+      width: auto;
+      flex: 1;
+      height: 48px;
+      border-radius: 10px;
+      max-width: 64px;
+    }
+  }
+
+  .cart-badge {
+    top: 4px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-brand .brand-sub { display: none; }
+}

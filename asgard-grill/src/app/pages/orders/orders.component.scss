@@ -1,0 +1,43 @@
+.content { max-width: 900px; margin: 0 auto; }
+.tabs {
+  display: flex; gap: 8px; margin-bottom: 24px;
+  button {
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text-secondary); padding: 8px 20px; border-radius: 20px;
+    font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    &:hover { border-color: var(--orange); color: var(--orange); }
+    &.active { background: var(--orange); border-color: var(--orange); color: white; }
+  }
+}
+.loading-state { display: flex; justify-content: center; padding: 80px; }
+.orders-list { display: flex; flex-direction: column; gap: 16px; }
+.order-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; transition: border-color 0.2s;
+  &:hover { border-color: rgba(249,115,22,0.3); }
+}
+.order-head {
+  display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px;
+}
+.order-num { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700; display: block; margin-bottom: 3px; }
+.order-date { color: var(--text-muted); font-size: 12px; }
+.order-items { background: var(--bg-input); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.items-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 10px; }
+.item-row {
+  display: flex; align-items: center; gap: 10px; padding: 6px 0;
+  &:not(:last-child) { border-bottom: 1px solid var(--border); }
+}
+.qty-bubble {
+  background: rgba(249,115,22,0.15); color: var(--orange); border-radius: 50%;
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.item-name { flex: 1; font-size: 14px; }
+.item-price { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.order-footer { display: flex; align-items: center; justify-content: space-between; }
+.order-address {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--text-secondary); font-size: 13px;
+  .material-icons { font-size: 16px; color: var(--orange); }
+}
+.order-total { font-size: 14px; color: var(--text-secondary); strong { color: var(--orange); font-size: 18px; } }

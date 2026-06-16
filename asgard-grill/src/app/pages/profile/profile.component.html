@@ -1,0 +1,102 @@
+<div class="page-wrapper">
+  <app-navbar></app-navbar>
+  <div class="profile-layout" *ngIf="user">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar">{{ initials }}</div>
+        <div>
+          <h2>{{ user.name }}</h2>
+          <p>{{ user.email }}</p>
+          <span class="badge" [class.badge-orange]="!isAdmin()" [class.badge-blue]="isAdmin()">
+            {{ isAdmin() ? 'Administrador' : 'Cliente' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="profile-fields" *ngIf="!editing">
+        <div class="field">
+          <div class="field-label"><span class="material-icons">person</span> Nome Completo</div>
+          <div class="field-value">{{ user.name }}</div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="material-icons">email</span> E-mail</div>
+          <div class="field-value">{{ user.email }}</div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="material-icons">phone</span> Telefone</div>
+          <div class="field-value">{{ user.phone }}</div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="material-icons">badge</span> CPF</div>
+          <div class="field-value">{{ user.cpf }}</div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="material-icons">location_on</span> Endereço de Entrega</div>
+          <div class="field-value">{{ user.address }}</div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-orange" (click)="startEdit()">
+            <span class="material-icons">edit</span>
+            Editar Perfil
+          </button>
+
+          <ng-container *ngIf="isAdmin()">
+            <a routerLink="/admin/dashboard" class="btn-ghost">
+              <span class="material-icons">bar_chart</span>
+              Dashboard
+            </a>
+            <a routerLink="/admin/manage-menu" class="btn-ghost">
+              <span class="material-icons">restaurant_menu</span>
+              Gerenciar Cardápio
+            </a>
+          </ng-container>
+
+          <button class="btn-ghost logout-btn" (click)="logout()">
+            <span class="material-icons">logout</span>
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <div class="edit-form" *ngIf="editing">
+        <h3>Editar Perfil</h3>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" [(ngModel)]="editData.name" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="tel" [(ngModel)]="editData.phone" />
+          </div>
+          <div class="form-group">
+            <label>CPF</label>
+            <input type="text" [(ngModel)]="editData.cpf" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Endereço de Entrega</label>
+          <input type="text" [(ngModel)]="editData.address" />
+        </div>
+        <div class="edit-actions">
+          <button class="btn-ghost" (click)="cancelEdit()">Cancelar</button>
+          <button class="btn-orange" (click)="saveEdit()" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-sm"></span>
+            {{ loading ? 'Salvando...' : 'Salvar Alterações' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-user" *ngIf="!user">
+    <div class="empty-state">
+      <span class="material-icons">person_off</span>
+      <h3>Você não está logado</h3>
+      <a routerLink="/login" class="btn-orange">Fazer Login</a>
+    </div>
+  </div>
+</div>

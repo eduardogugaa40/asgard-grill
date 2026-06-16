@@ -1,0 +1,47 @@
+<div class="login-page">
+  <div class="login-bg">
+    <div class="bg-overlay"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <h1>Asgard Grill</h1>
+      <p>Entre na sua conta</p>
+    </div>
+
+    <div class="login-card">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com" [(ngModel)]="email" (keyup.enter)="login()" />
+      </div>
+
+      <div class="form-group">
+        <label>Senha</label>
+        <div class="password-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" placeholder="••••••••"
+            [(ngModel)]="password" (keyup.enter)="login()" />
+          <button class="toggle-pw" type="button" (click)="showPassword = !showPassword">
+            <span class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-orange login-btn" (click)="login()" [disabled]="loading">
+        <span *ngIf="loading" class="spinner-sm"></span>
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+
+      <p class="register-link">
+        Não tem uma conta?
+        <a routerLink="/register">Cadastre-se</a>
+      </p>
+
+      <div class="admin-hint">
+        Admin: admin&#64;asgard.com / admin123
+      </div>
+    </div>
+
+    <a routerLink="/home" class="back-link">← Voltar para o início</a>
+  </div>
+</div>

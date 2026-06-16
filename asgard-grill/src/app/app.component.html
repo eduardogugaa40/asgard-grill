@@ -1,0 +1,8 @@
+<router-outlet></router-outlet>
+
+<div class="toast" *ngIf="toast" [ngClass]="toast.type">
+  <span class="material-icons">
+    {{ toast.type === 'success' ? 'check_circle' : toast.type === 'error' ? 'error' : 'info' }}
+  </span>
+  {{ toast.message }}
+</div>

@@ -1,0 +1,117 @@
+<div class="page-wrapper">
+  <app-navbar></app-navbar>
+  <div class="dash-content">
+    <div class="page-header">
+      <h1>Dashboard Financeiro</h1>
+      <p>Visão geral do desempenho do negócio</p>
+    </div>
+
+    <div style="padding: 0 32px 40px;">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Receita Total</span>
+            <span class="material-icons" style="color:var(--green)">attach_money</span>
+          </div>
+          <div class="kpi-value">R$ {{ totalRevenue.toFixed(2) }}</div>
+          <div class="kpi-sub green">+{{ totalRevenue.toFixed(2) }} hoje</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Total de Pedidos</span>
+            <span class="material-icons" style="color:var(--blue)">receipt_long</span>
+          </div>
+          <div class="kpi-value">{{ totalOrders }}</div>
+          <div class="kpi-sub blue">+{{ totalOrders }} hoje</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Ticket Médio</span>
+            <span class="material-icons" style="color:var(--orange)">trending_up</span>
+          </div>
+          <div class="kpi-value">R$ {{ avgTicket.toFixed(2) }}</div>
+          <div class="kpi-sub">por pedido</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Pedidos Ativos</span>
+            <span class="material-icons" style="color:#a855f7">schedule</span>
+          </div>
+          <div class="kpi-value">{{ activeOrders }}</div>
+          <div class="kpi-sub">em andamento</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <!-- Revenue Chart -->
+        <div class="chart-card">
+          <h3>Receita dos Últimos 7 Dias</h3>
+          <div class="bar-chart">
+            <div class="bar-group" *ngFor="let d of revenueByDay">
+              <div class="bar-wrap">
+                <div class="bar"
+                  [style.height.%]="maxRevenue > 0 ? (d.value / maxRevenue * 100) : 0">
+                </div>
+              </div>
+              <span class="bar-label">{{ d.day }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Pie -->
+        <div class="chart-card">
+          <h3>Pedidos por Status</h3>
+          <div class="status-list">
+            <div class="status-row" *ngFor="let s of statusCounts">
+              <div class="status-dot" [style.background]="s.color"></div>
+              <span class="status-name">{{ s.label }}</span>
+              <span class="status-count">{{ s.count }}</span>
+              <div class="status-bar">
+                <div class="status-fill" [style.width.%]="totalOrders ? s.count/totalOrders*100 : 0" [style.background]="s.color"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="table-card">
+        <h3>Pedidos Recentes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Itens</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let o of recentOrders">
+                <td class="order-id">#{{ o.id?.slice(-3) }}</td>
+                <td>{{ o.userName }}</td>
+                <td>{{ o.items.length }} itens</td>
+                <td class="total-cell">R$ {{ o.total.toFixed(2) }}</td>
+                <td>
+                  <span class="badge" [ngClass]="'badge-' + statusClass(o.status)">
+                    {{ statusLabel(o.status) }}
+                  </span>
+                </td>
+                <td class="date-cell">{{ formatDate(o.createdAt) }}</td>
+              </tr>
+              <tr *ngIf="recentOrders.length === 0">
+                <td colspan="6" style="text-align:center; color: var(--text-muted); padding: 32px;">
+                  Nenhum pedido ainda
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

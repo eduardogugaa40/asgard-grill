@@ -1,0 +1,99 @@
+<div class="page-wrapper">
+  <app-navbar></app-navbar>
+  <div class="content">
+    <div class="page-header">
+      <h1>Meus Pedidos</h1>
+      <p>Acompanhe o status dos seus pedidos</p>
+    </div>
+
+    <div class="content-body">
+      <div class="tabs">
+        <button [class.active]="activeTab === 'active'" (click)="activeTab = 'active'">
+          Pedidos Ativos ({{ activeOrders.length }})
+        </button>
+        <button [class.active]="activeTab === 'history'" (click)="activeTab = 'history'">
+          Histórico ({{ historyOrders.length }})
+        </button>
+      </div>
+
+      <div class="loading-state" *ngIf="loading">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="orders-list" *ngIf="!loading">
+        <ng-container *ngIf="activeTab === 'active'">
+          <div class="empty-state" *ngIf="activeOrders.length === 0">
+            <span class="material-icons">receipt_long</span>
+            <h3>Nenhum pedido ativo</h3>
+            <p>Faça um pedido para acompanhar aqui</p>
+            <a routerLink="/menu" class="btn-orange">Ver Cardápio</a>
+          </div>
+          <div class="order-card" *ngFor="let order of activeOrders">
+            <div class="order-head">
+              <div>
+                <span class="order-num">Pedido #{{ order.id?.slice(-3) }}</span>
+                <span class="order-date">{{ formatDate(order.createdAt) }}</span>
+              </div>
+              <span class="badge" [ngClass]="'badge-' + statusClass(order.status)">
+                {{ statusLabel(order.status) }}
+              </span>
+            </div>
+            <div class="order-items">
+              <p class="items-label">Itens do Pedido</p>
+              <div class="item-row" *ngFor="let i of order.items">
+                <span class="qty-bubble">{{ i.quantity }}</span>
+                <span class="item-name">{{ i.menuItem.name }}</span>
+                <span class="item-price">R$ {{ (i.menuItem.price * i.quantity).toFixed(2) }}</span>
+              </div>
+            </div>
+            <div class="order-footer">
+              <div class="order-address">
+                <span class="material-icons">location_on</span>
+                {{ order.address }}
+              </div>
+              <div class="order-meta">
+                <span class="payment-chip" *ngIf="order.paymentMethod">
+                  <span class="material-icons">{{ paymentIcon(order.paymentMethod) }}</span>
+                  {{ paymentLabel(order.paymentMethod) }}
+                </span>
+                <div class="order-total">Total <strong>R$ {{ order.total.toFixed(2) }}</strong></div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="activeTab === 'history'">
+          <div class="empty-state" *ngIf="historyOrders.length === 0">
+            <span class="material-icons">history</span>
+            <h3>Nenhum histórico ainda</h3>
+          </div>
+          <div class="order-card" *ngFor="let order of historyOrders">
+            <div class="order-head">
+              <div>
+                <span class="order-num">Pedido #{{ order.id?.slice(-3) }}</span>
+                <span class="order-date">{{ formatDate(order.createdAt) }}</span>
+              </div>
+              <span class="badge" [ngClass]="'badge-' + statusClass(order.status)">
+                {{ statusLabel(order.status) }}
+              </span>
+            </div>
+            <div class="order-items">
+              <div class="item-row" *ngFor="let i of order.items">
+                <span class="qty-bubble">{{ i.quantity }}</span>
+                <span class="item-name">{{ i.menuItem.name }}</span>
+                <span class="item-price">R$ {{ (i.menuItem.price * i.quantity).toFixed(2) }}</span>
+              </div>
+            </div>
+            <div class="order-footer">
+              <span class="payment-chip" *ngIf="order.paymentMethod">
+                <span class="material-icons">{{ paymentIcon(order.paymentMethod) }}</span>
+                {{ paymentLabel(order.paymentMethod) }}
+              </span>
+              <div class="order-total">Total <strong>R$ {{ order.total.toFixed(2) }}</strong></div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

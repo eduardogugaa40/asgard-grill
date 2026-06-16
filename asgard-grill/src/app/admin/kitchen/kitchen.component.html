@@ -1,0 +1,118 @@
+<div class="kitchen-wrapper">
+  <div class="kitchen-navbar">
+    <div class="kn-brand">
+      <span>🛡️</span>
+      <div>
+        <span class="kn-title">Asgard Grill</span>
+        <span class="kn-sub">Painel da Cozinha</span>
+      </div>
+    </div>
+    <div class="kn-stats">
+      <div class="stat"><span class="stat-num">{{ pending.length }}</span><span class="stat-label">Aguardando</span></div>
+      <div class="stat orange"><span class="stat-num">{{ preparing.length }}</span><span class="stat-label">Em Preparo</span></div>
+      <div class="stat green"><span class="stat-num">{{ ready.length }}</span><span class="stat-label">Prontos</span></div>
+    </div>
+    <div class="kn-right">
+      <div class="kn-date">{{ dateString }}</div>
+      <div class="kn-clock">{{ timeString }}</div>
+      <a routerLink="/home" class="btn-orange new-order-btn">
+        <span class="material-icons">add</span> Novo pedido
+      </a>
+    </div>
+  </div>
+
+  <div class="kitchen-board">
+    <!-- Aguardando -->
+    <div class="column">
+      <div class="col-header pending-header">
+        <span class="material-icons">schedule</span>
+        <h2>Aguardando</h2>
+        <span class="col-count">{{ pending.length }}</span>
+      </div>
+      <div class="col-body">
+        <div class="order-ticket" *ngFor="let order of pending">
+          <div class="ticket-head">
+            <span class="order-id">#{{ order.id?.slice(-3) }}</span>
+            <span class="order-time">{{ formatTime(order.createdAt) }}</span>
+          </div>
+          <div class="ticket-items">
+            <div class="ticket-item" *ngFor="let item of order.items">
+              <span class="qty">{{ item.quantity }}</span>
+              {{ item.menuItem.name }}
+            </div>
+          </div>
+          <button class="ticket-btn preparing-btn" (click)="startPreparing(order)">
+            <span class="material-icons">outdoor_grill</span>
+            Iniciar Preparo
+          </button>
+        </div>
+        <div class="col-empty" *ngIf="pending.length === 0">
+          <span class="material-icons">check_circle_outline</span>
+          <p>Nenhum pedido aguardando</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Em Preparo -->
+    <div class="column">
+      <div class="col-header preparing-header">
+        <span class="material-icons">outdoor_grill</span>
+        <h2>Em Preparo</h2>
+        <span class="col-count orange">{{ preparing.length }}</span>
+      </div>
+      <div class="col-body">
+        <div class="order-ticket preparing" *ngFor="let order of preparing">
+          <div class="ticket-head">
+            <span class="order-id">#{{ order.id?.slice(-3) }}</span>
+            <span class="order-time">{{ formatTime(order.createdAt) }}</span>
+          </div>
+          <div class="ticket-items">
+            <div class="ticket-item" *ngFor="let item of order.items">
+              <span class="qty">{{ item.quantity }}</span>
+              {{ item.menuItem.name }}
+            </div>
+          </div>
+          <button class="ticket-btn ready-btn" (click)="markReady(order)">
+            <span class="material-icons">done_all</span>
+            Marcar como Pronto
+          </button>
+        </div>
+        <div class="col-empty" *ngIf="preparing.length === 0">
+          <span class="material-icons">outdoor_grill</span>
+          <p>Nenhum pedido em preparo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prontos -->
+    <div class="column">
+      <div class="col-header ready-header">
+        <span class="material-icons">check_circle</span>
+        <h2>Prontos</h2>
+        <span class="col-count green">{{ ready.length }}</span>
+      </div>
+      <div class="col-body">
+        <div class="order-ticket ready" *ngFor="let order of ready">
+          <div class="ticket-head">
+            <span class="order-id">#{{ order.id?.slice(-3) }}</span>
+            <span class="order-time">{{ formatTime(order.createdAt) }}</span>
+          </div>
+          <div class="ticket-items">
+            <div class="ticket-item" *ngFor="let item of order.items">
+              <span class="qty">{{ item.quantity }}</span>
+              {{ item.menuItem.name }}
+            </div>
+          </div>
+          <button class="ticket-btn conclude-btn" (click)="conclude(order)">
+            <span class="material-icons">delivery_dining</span>
+            Concluir
+          </button>
+        </div>
+        <div class="col-empty" *ngIf="ready.length === 0">
+          <span class="material-icons">delivery_dining</span>
+          <p>Nenhum pedido pronto</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

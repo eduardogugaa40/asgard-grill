@@ -1,0 +1,50 @@
+<nav class="navbar">
+  <div class="nav-brand" routerLink="/home">
+    <div class="brand-icon">🛡️</div>
+    <div class="brand-text">
+      <span class="brand-name">Asgard Grill</span>
+      <span class="brand-sub">Dark Kitchen</span>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" title="Início">
+      <span class="material-icons">home</span>
+    </a>
+    <a routerLink="/menu" routerLinkActive="active" title="Cardápio">
+      <span class="material-icons">restaurant_menu</span>
+    </a>
+
+    <ng-container *ngIf="isAdmin()">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" title="Dashboard">
+        <span class="material-icons">bar_chart</span>
+      </a>
+      <a routerLink="/admin/kitchen" routerLinkActive="active" title="Cozinha">
+        <span class="material-icons">outdoor_grill</span>
+      </a>
+    </ng-container>
+
+    <ng-container *ngIf="isMotoboy()">
+      <a routerLink="/admin/delivery" routerLinkActive="active" title="Entregas">
+        <span class="material-icons">delivery_dining</span>
+      </a>
+    </ng-container>
+
+    <ng-container *ngIf="!isMotoboy()">
+      <a routerLink="/favorites" routerLinkActive="active" title="Favoritos">
+        <span class="material-icons">favorite</span>
+      </a>
+      <a routerLink="/cart" routerLinkActive="active" class="cart-link" title="Carrinho">
+        <span class="material-icons">shopping_cart</span>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+      <a routerLink="/orders" routerLinkActive="active" title="Meus Pedidos">
+        <span class="material-icons">receipt_long</span>
+      </a>
+    </ng-container>
+
+    <a routerLink="/profile" routerLinkActive="active" title="Perfil">
+      <span class="material-icons">person</span>
+    </a>
+  </div>
+</nav>
