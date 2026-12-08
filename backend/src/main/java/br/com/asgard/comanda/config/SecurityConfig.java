@@ -38,8 +38,8 @@ public class SecurityConfig {
   CorsConfiguration c=new CorsConfiguration(); c.setAllowedOrigins(List.of(origin,"http://localhost:4200")); c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS")); c.setAllowedHeaders(List.of("Authorization","Content-Type"));
   UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource(); s.registerCorsConfiguration("/**",c); return s;
  }
- @Bean SecurityFilterChain filterChain(HttpSecurity http,JwtFilter jwt) throws Exception {
-  return http.csrf(c->c.disable()).cors(c->{}).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+ @Bean SecurityFilterChain filterChain(HttpSecurity http,JwtFilter jwt,@org.springframework.beans.factory.annotation.Qualifier("cors") CorsConfigurationSource corsSource) throws Exception {
+  return http.csrf(c->c.disable()).cors(c->c.configurationSource(corsSource)).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
    .authorizeHttpRequests(a->a.requestMatchers("/api/auth/**","/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
    .requestMatchers(HttpMethod.GET,"/api/cardapio/**").permitAll().anyRequest().authenticated())
    .addFilterBefore(jwt,UsernamePasswordAuthenticationFilter.class).build();

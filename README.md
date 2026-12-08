@@ -13,7 +13,7 @@ As migrações criam categorias, ingredientes, seis pratos e o administrador de 
 
 ## Hospedagem Render
 
-O arquivo `render.yaml` define uma página estática Angular, uma API Docker e um PostgreSQL privado. No Render, crie um Blueprint apontando para esta branch. As variáveis `JWT_SECRET` e `ADMIN_PASSWORD` são geradas automaticamente. Confira as URLs atribuídas aos serviços; se forem diferentes das URLs previstas, atualize `FRONTEND_ORIGIN` e `frontend/src/environments/environment.prod.ts` e publique novamente.
+O arquivo `render.yaml` define uma página estática Angular, uma API Docker e um PostgreSQL privado. No Render, crie um Blueprint apontando para esta branch. As variáveis `JWT_SECRET` e `ADMIN_PASSWORD` são geradas automaticamente. URLs publicadas: site https://asgard-comanda-eduardo.onrender.com e API https://asgard-comanda-api-eduardo.onrender.com (Swagger em /swagger-ui.html).
 
 O plano gratuito de PostgreSQL do Render expira após 30 dias e não inclui backups. Para uso contínuo, troque para um plano persistente.
 
