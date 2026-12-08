@@ -15,6 +15,19 @@ As migrações criam categorias, ingredientes, seis pratos e o administrador de 
 
 O arquivo `render.yaml` define uma página estática Angular, uma API Docker e um PostgreSQL privado. No Render, crie um Blueprint apontando para esta branch. As variáveis `JWT_SECRET` e `ADMIN_PASSWORD` são geradas automaticamente. URLs publicadas: site https://asgard-comanda-eduardo.onrender.com e API https://asgard-comanda-api-eduardo.onrender.com (Swagger em /swagger-ui.html).
 
+### Links para apresentação
+
+- Site: https://asgard-comanda-eduardo.onrender.com
+- Resposta JSON da API (cardápio): https://asgard-comanda-api-eduardo.onrender.com/api/cardapio
+- Documentação interativa dos endpoints: https://asgard-comanda-api-eduardo.onrender.com/swagger-ui.html
+- Código desta versão: https://github.com/eduardogugaa40/asgard-grill/tree/fullstack-comanda
+
+Para mostrar o backend respondendo, abra o link do cardápio: ele devolve JSON com os pratos cadastrados no PostgreSQL. No Swagger, expanda `cardapio-controller`, selecione `GET /api/cardapio` e clique em **Try it out** e **Execute**. A primeira resposta pode demorar porque o serviço gratuito hiberna após um período sem acesso.
+
+Fluxo público verificado em 08/12/2026: cadastro de cliente, inclusão de prato no carrinho e criação do pedido #1, exibido em **Meus pedidos**. O pagamento nesta versão é simulado. Para acessar a área administrativa, use `admin@email.com` e consulte `ADMIN_PASSWORD` em **Render → API → Environment**. A senha de produção não fica no repositório.
+
+Esta hospedagem foi ligada à branch pública `fullstack-comanda`. Para publicar alterações futuras, use **Manual Deploy → Deploy latest commit** em cada serviço do Render. O PostgreSQL gratuito desta implantação está previsto para expirar em 07/01/2027.
+
 O plano gratuito de PostgreSQL do Render expira após 30 dias e não inclui backups. Para uso contínuo, troque para um plano persistente.
 
 ## Funcionalidades implementadas
